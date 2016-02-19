@@ -3,14 +3,15 @@
 
 Welcome to the K-Wall git wiki. Please choose a path:
 
-Downloading & Compiling K-Wall  
-Downloading K-Wall Binaries  
-Using K-Wall  
+K-Wall Operating Principles
+Downloading & Compiling K-Wall (or, "hard mode")  
+Downloading Precompiled K-Wall Binaries (or, "easy mode") 
 Creating Configuration Files  
 Optimizing Regex Filters  
 FAQ  
 License  
 Credits & Thank-Yous
+Support K-Wall
 
 ### Introduction
 
