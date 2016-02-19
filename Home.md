@@ -3,7 +3,7 @@
 
 Welcome to the K-Wall git wiki. Please choose a path:
 
-K-Wall Operating Principles  
+K-Wall System Requirements & Operating Principles  
 Downloading & Compiling K-Wall (or, "hard mode")  
 Downloading Precompiled K-Wall Binaries (or, "easy mode")  
 Creating Configuration Files  
