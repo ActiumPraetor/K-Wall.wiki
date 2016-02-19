@@ -3,7 +3,8 @@
 
 Welcome to the K-Wall git wiki. Please choose a path:
 
-Downloading K-Wall  
+Downloading & Compiling K-Wall  
+Downloading K-Wall Binaries  
 Using K-Wall  
 Creating Configuration Files  
 Optimizing Regex Filters  
@@ -21,4 +22,4 @@ Basically, if you're familiar with the spam filter in the Guildworks client for 
 
 K-Wall is coded to be relatively codepage-agnostic - it doesn't care what form the chat text takes as long as it translates into some flavor of Unicode, ASCII, or ANSI - and as such should work with practically any game in any language that sends chat text in unencrypted/clear-text form. Once you have a configuration file for the game in question, all you should need to do is launch K-Wall and note that suddenly the chat spam stops cold.
 
-K-Wall uses regular expression (or "regex") matching for maximum flexibility, and permits individual regex filter entries to be weighted for greater detection granularity and to reduce false positives. 
+K-Wall uses regular expression (or "regex") matching for maximum flexibility, and permits individual regex filter entries to be weighted for greater detection granularity and to reduce false positives. In fact, the "K" comes from Stephen C. Kleene, the inventor of regular expressions.
