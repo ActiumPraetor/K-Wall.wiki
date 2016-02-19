@@ -1,1 +1,0 @@
-# K-Wall Operating Principles
