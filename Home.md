@@ -10,8 +10,8 @@ Creating Configuration Files
 Optimizing Regex Filters  
 FAQ  
 License  
-Credits & Thank-Yous
-Support K-Wall
+Credits & Thank-Yous  
+Support The K-Wall Project
 
 ### Introduction
 
