@@ -5,12 +5,19 @@ K-Wall uses a simplified version of the Windows INI file format for configuratio
 Consider this template, which is a usable configuration file for the NCSoft game "Blade and Soul":
 
 `;  
+
 ; K*WALL CONFIGURATION FILE TEMPLATE  
+
 ;  
+
 ; K*Wall config files are pretty simple, just an INI-esque key=value format, using regular end-of-line  
+
 ; markers as delineators. Nothing fancy.  
+
 ;  
+
 ;  
+
 ; Lead off with credits where credits are due...  
 ;  
 description=K*Wall Configuration Template, targeting Blade and Soul  
