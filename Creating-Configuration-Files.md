@@ -4,7 +4,7 @@ K-Wall uses a simplified version of the Windows INI file format for configuratio
 
 To use a configuration file, pass its filename as a command-line parameter to K-Wall. If you do not provide a path, K-Wall will assume the file is in the same directory as K-Wall's executable.
 
- 
+. . .
 
 Consider this template, which is a usable configuration file for the NCSoft game "Blade and Soul":
 
@@ -25,6 +25,11 @@ Consider this template, which is a usable configuration file for the NCSoft game
     ; minimize latency in-game. The maximum thread count allowed is 64.  
     ;  
     threads=2  
+    ;
+    ; Remove punctuation and/or whitespace prior to regex checking if the value is "true"
+    ;
+    strip_punctuation=true
+    strip_whitespace=true
     ;  
     ; K*Wall supports multiple IP/port/protocol combinations (to an extent). You can define up to 8 sets of  
     ; protocol, source IP address, and source port. ALWAYS use the same naming convention, e.g., protocol3,  
@@ -67,7 +72,15 @@ Consider this template, which is a usable configuration file for the NCSoft game
 
 K-Wall does attempt to sanity-check the config file to an extent during load, but expect to have to stop and restart K-Wall a lot while tweaking regex filters.
 
+. . .
+
+IMPORTANT NOTE ABOUT K-WALL AND REGEX FILTERS
+
+K-Wall performs some preprocessing on incoming packets before performing regex checks. This preprocessing can adversely effect regex functionality if not accounted for.
+
+First, the incoming packet is normalized using Normalization Form KC (NFKC), so regex filters should be aware of possible Unicode conversion/deconstruction. Then, the entire packet is converted to lowercase, so regex filters should be configured with the idea of being case-insensitive. Additionally, configuration files can provide a true value for either (or both) the strip_punctuation or strip_whitespace keys and trigger ICU transliteration to remove punctuation and/or whitespace, so if either or both of these are implemented, again, regex filters will need to accommodate.
  
+. . .
 
 The following keys are understood by K-Wall:
 
@@ -75,7 +88,13 @@ The following keys are understood by K-Wall:
 
 `author` - Name of the person or group that created the configuration file, basically for credits.
 
-`protocol1` - First protocol marker. Can be "tcp" (most commonly) or "udp". Used to tell the packet diverter what payload to check. Requires also providing `ip1` and `port1`.
+`threads` - Number of threads to spawn for filtering. Adjust this to compensate for latency if the game doesn't send chat traffic on a separate IP/port. Must be between 2 and 64.
+
+`strip_punctuation` - Whether to strip out all Unicode "Punctuation" group characters prior to regex checking. Disabled unless the value is "true".
+
+`strip_whitespace` - Whether to strip out all Unicode "Separator" group characters (such as both breaking and nonbreaking spaces) prior to regex checking. Disabled unless the value is "true".
+
+`protocol1` - First protocol marker. Can be "tcp" (most commonly) or "udp", or left blank for other protocols. Used to tell the packet diverter what payload to check. Requires also providing `ip1` and `port1`.
 
 `ip1` - First SOURCE IP to monitor. Must be in standard formats for the IP type, e.g., dotted-quad decimal for IPv4 or longform with colon delimiters for IPv6. This is sanity-checked for formatting, but not functionality, during load. Requires also providing `protocol1` and `port1`.
 
