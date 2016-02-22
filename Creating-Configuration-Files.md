@@ -4,6 +4,8 @@ K-Wall uses a simplified version of the Windows INI file format for configuratio
 
 To use a configuration file, pass its filename as a command-line parameter to K-Wall. If you do not provide a path, K-Wall will assume the file is in the same directory as K-Wall's executable.
 
+ 
+
 Consider this template, which is a usable configuration file for the NCSoft game "Blade and Soul":
 
     ;  
@@ -64,6 +66,8 @@ Consider this template, which is a usable configuration file for the NCSoft game
     weight8=100
 
 K-Wall does attempt to sanity-check the config file to an extent during load, but expect to have to stop and restart K-Wall a lot while tweaking regex filters.
+
+ 
 
 The following keys are understood by K-Wall:
 
