@@ -53,10 +53,32 @@ Consider this template, which is a usable configuration file for the NCSoft game
     regex4=(f[a@]st|f[a@]st[e3]r|[i1]n[s5]t[a@]nt).*?(d[e3]l[i1]v[e3]r|d[e3]l[i1]v[e3]ry)  
     weight4=50  
     regex5=([i1]t[e3]m)  
-    weight=50  
+    weight5=50  
     regex6=(p[o0]w[e3]r[-].*[l1][e3]v[e3][l1])  
     weight6=50  
     regex7=([\U000000C0-\U000001FF])  
     weight7=10
+    regex8=(font).*(font)
+    weight8=100
 
-K-Wall does attempt to sanity-check the config file during load, but expect to have to stop and restart K-Wall a lot while tweaking regex filters.
+K-Wall does attempt to sanity-check the config file to an extent during load, but expect to have to stop and restart K-Wall a lot while tweaking regex filters.
+
+The following keys are understood by K-Wall:
+
+`description` - A short (one-line) description of the configuration file. It's a good idea to include mention of the game for which the configuration file is written.
+
+`author` - Name of the person or group that created the configuration file, basically for credits.
+
+`protocol1` - First protocol marker. Can be "tcp" (most commonly) or "udp". Used to tell the packet diverter what payload to check. Requires also providing `ip1` and `port1`.
+
+`ip1` - First SOURCE IP to monitor. Must be in standard formats for the IP type, e.g., dotted-quad decimal for IPv4 or longform with colon delimiters for IPv6. This is sanity-checked for formatting, but not functionality, during load. Requires also providing `protocol1` and `port1`.
+
+`port1` - First SOURCE PORT to monitor. Can be zero if the source port is unknown or changes between connections, but it's a good idea to be as specific as practical with connection details. Requires also providing `protocol1` and `ip1`.
+
+`protocol2`,`ip2`,`port2` through `protocol8`,`ip8`,`port8` - Same as the first set but for sets two through eight. All three (protocol_, ip_, and port_) must be provided for each set.
+
+`regex1` - First regular expression to compare against packet payloads. Refer to [ICU's Regular Expressions reference](http://userguide.icu-project.org/strings/regexp) for specifics on formatting, metacharacter meanings, etc. NOTE: Overzealous matching leads to false positives and causes legitimate chat traffic to be dropped - see the K-Wall wiki page "Optimizing Regex Filters" for ideas on tuning filters. Requires also providing `weight1`.
+
+`weight1` - How much weight to assign a successful match for the first regular expression, where a total score of 100 flags a packet as spam and drops it. Use this setting to fine-tune filters by relevance: use 100 for a regex that will never match anything but RMT spam (read: a match is an automatic spam flag), values above 50 for matches that are unusual in normal chat but common in RMT spam, and values below 50 for matches that can occur in both normal chat and spam. Requires also providing `regex1`.
+
+`regex2`,`weight2` through `regex16`,`weight16` - Regex/weight sets two through sixteen. Both (regex_ and weight_) must be provided for each set.
