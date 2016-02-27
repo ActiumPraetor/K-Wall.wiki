@@ -75,6 +75,9 @@ Consider this template, which is a usable configuration file for the NCSoft game
     ; and things that are less likely to be exclusively RMT spam can be given lower weights. This allows for 
     ; finer granularity in span detection.
     ;
+    ; IMPORTANT! If checking for an equals sign ("="), use the hex code `\x3d` instead. The config file parser 
+    ; doesn't like finding more than one "=" in a line.
+    ;
     ; As was the case for protocol/ip/port, note the naming convention here: regex2/weight2, etc.
     ;
     ; See the K*Wall documentation for details on the regex system being used.
@@ -204,6 +207,8 @@ The following configuration key/value pairs are understood by K-Wall:
 `port` (followed by number 1-8) - SOURCE PORT to monitor. Can be zero if the source port is unknown or changes between connections, but it's a good idea to be as specific as practical with connection details. Requires also providing `protocol` and `ip` with the same trailing number.
 
 `regex` (followed by number 1-16) - First regular expression to compare against packet payloads. Refer to [ICU's Regular Expressions reference](http://userguide.icu-project.org/strings/regexp) for specifics on formatting, metacharacter meanings, etc. NOTE: Overzealous matching leads to false positives and causes legitimate chat traffic to be dropped - see the K-Wall wiki page "Optimizing Regex Filters" for ideas on tuning filters. Requires also providing `weight` with the same trailing number.
+
+IMPORTANT! If checking for an equals sign ("="), use the hex code `\x3d` instead. The config file parser doesn't like finding more than one "=" in a line.
 
 `weight` (followed by number 1-16) - How much weight to assign a successful match for the first regular expression, where a total score of 100 flags a packet as spam and drops it. Use this setting to fine-tune filters by relevance: use 100 for a regex that will never match anything but RMT spam (read: a match is an automatic spam flag), values above 50 for matches that are unusual in normal chat but common in RMT spam, and values below 50 for matches that can occur in both normal chat and spam. Requires also providing `regex` with the same trailing number.
 
