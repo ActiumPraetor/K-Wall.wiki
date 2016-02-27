@@ -213,4 +213,4 @@ The following configuration key/value pairs are understood by K-Wall:
 
 `utf_from` (followed by number, starting with 1) - Set of Unicode characters to deobfuscate by converting to the corresponding `utf_to` entry (with the same trailing number). Note that you can define multiple characters in `utf_from`, and if any one of them is found it will be replaced with the contents of the corresponding `utf_to` entry. Start the from/to pairs with 1. This is a dynamic list, so define as many as you need but bear in mind that the longer the list, the longer it takes to process a packet. Requires also providing `utf_to` with the same trailing number.
 
-`utf_to` (followed by number, starting with 1) - Character or sequence to replace matches with deob_from (with the same trailing number). Requires also providing `utf_from` with the same trailing number.
+`utf_to` (followed by number, starting with 1) - Character or sequence to replace matches with `utf_from` (with the same trailing number). Requires also providing `utf_from` with the same trailing number.
