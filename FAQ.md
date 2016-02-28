@@ -76,6 +76,8 @@ I want to help but I'm not a programmer. How can I help?
 > The big thing any small open-source project will always need is financial. Development takes time, and if the developers also have jobs that's time they have to spend on earning instead of working on the project. If you can contribute a donation of funds, that would be wonderful -  we're preparing donation avenues via PayPal, Amazon Payments, and Patreon.
 > If you can't contribute financially, or don't feel comfortable doing so, help spread the word about K-Wall. Just knowing something like K-Wall exists would be helpful for players of scores of games that are afflicted with pervasive RMT spam.
 
+...
+
 ### Licensing and Legal
 
 I'd like to use some of the K-Wall source code in my product, but it won't be open-source so I can't use the LGPL. Is K-Wall available under some other license?
