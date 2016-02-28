@@ -88,14 +88,14 @@ Consider this template, which is a usable configuration file for the NCSoft game
     weight2=50
     regex3=(font).*(font)
     weight3=100
-    regex4=([\u00C0-\U0010ffff]{3,})
-    weight4=25
+    regex4=([\u00C0-\U00000fff]{3,})
+    weight4=50
     regex5=([i1]t[e3]m)
     weight5=50
     regex6=(g[o0][l1]d)
-    weight6=25
+    weight6=50
     regex7=(c[o0]m?)
-    weight7=25
+    weight7=50
 
 
 
