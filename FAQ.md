@@ -4,8 +4,10 @@
 ### K-Wall and Supported Games
 
 I downloaded and launched K-Wall, and the amount of RMT spam dropped like a rock, but some still got through!
-> Welcome to the arms race: goldsellers are constantly updating their spam to try to get past any automated detection the game operators and individual users might be using, and this includes K-Wall. You can bet your last gold piece that goldsellers are even testing their spam against K-Wall specifically. So, some spam will likely get through every now and then, and K-Wall's filters and deobfuscation settings will need to be tweaked from time to time to compensate for goldsellers' efforts.
-> That having been said, some filter tactics are brutally effective against RMT spam. For example, detecting certain Unicode ranges common to spam but never seen in normal chat conversations. Or detecting chat commands that normal users never use, such as an unusual number of emoticons. North American players can usually have a lot of success by watching for the entire Unicode range above the characters used for English/Spanish text.
+> Welcome to the arms race: goldsellers are constantly updating their spam to try to get past any automated detection the game operators and individual users might be using, and this includes K-Wall. You can bet your last gold piece that goldsellers are even testing their spam against K-Wall specifically. So, some spam will likely get through every now and then, and K-Wall's filters and deobfuscation settings will need to be tweaked from time to time to compensate for goldsellers' efforts.  
+>  
+> That having been said, some filter tactics are brutally effective against RMT spam. For example, detecting certain Unicode ranges common to spam but never seen in normal chat conversations. Or detecting chat commands that normal users never use, such as an unusual number of emoticons. North American players can usually have a lot of success by watching for the entire Unicode range above the characters used for English/Spanish text.  
+>  
 > 100% detection with 0% false positives is for all intents and purposes impossible, but K-Wall can be configured to be extremely effective - some spam might get through but one every now and then beats continuous scrolling chat any day.
 
 Isn't using a third-party tool like K-Wall a violation of a game's terms of service or acceptable-use policy?
@@ -37,22 +39,25 @@ What's with all the weird text I keep seeing whenever K-Wall handles a packet?
 > Unless you specifically tell it what Unicode format to use, K-Wall tries to convert incoming packets into several flavors of Unicode, and some of these conversions will fail. The result of a failed conversion of ANSI text to UTF-16BE, for example, will be lots of Chinese characters. K-Wall doesn't care about any of this - the regex flters will catch only what they need to catch.
 
 K-Wall is using a LOT of CPU while running.
->K-Wall is coded to use whatever processing power it needs whenever it needs to do so, and idle otherwise. So you might see K-Wall's CPU usage jump all over the place.
+> K-Wall is coded to use whatever processing power it needs whenever it needs to do so, and idle otherwise. So you might see K-Wall's CPU usage jump all over the place.  
+>  
 > If the game sends a lot of traffic over the same IP, K-Wall may have a lot of packets to wade through. Try using a packet sniffer (e.g., Wireshark) to see if the chat traffic comes from a specific port, and if so, edit the configuration file to change the port number for that IP from zero to the specific port. That should reduce the amount of packet traffic K-Wall has to handle. Changing the number of threads in the configuration file may also help.
 
 K-Wall is making my game lag.
 > Try increasing the number of threads in the configuration file (i.e., if it's 4, try 6 or 8). Also, consider using bypass mode for critical events like boss fights, as this reduces processing lag to nearly zero at the risk of allowing spam through unfiltered.
 
 There's no configuration file for _insert_game_name_here_!
-> If you feel comfortable in doing so, try making one! Use a tool like Wireshark to figure out what IP address(es) the game uses to send chat, and use the blank template file to build a new configuration file. Once you're happy with how well it works (and remember, the goal is minimal false positives and maximum caught spam!) consider posting it in "issues" with a "configuration file" label, and if it passes our tests we'll include it with the K-Wall distribution and credit you accordingly!
->Or, if all this is a bit outside your comfort zone or area of expertise, submit a request for it on Github.
+> If you feel comfortable in doing so, try making one! Use a tool like Wireshark to figure out what IP address(es) the game uses to send chat, and use the blank template file to build a new configuration file. Once you're happy with how well it works (and remember, the goal is minimal false positives and maximum caught spam!) consider posting it in "issues" with a "configuration file" label, and if it passes our tests we'll include it with the K-Wall distribution and credit you accordingly!  
+>  
+> Or, if all this is a bit outside your comfort zone or area of expertise, submit a request for it on Github.
 
 ...
 
 ### Creating Regex Filters and Custom Deobfuscation Settings
 
 The game I'm playing sends chat as ASCII/ANSI. Why does the packet dump contain all sorts of other characters?
-> Unless told to use a specific Unicode format, K-Wall attempts to capture workable text regardless of encoding and codepage settings, and doesn't need BOMs to do so. It does this by trying to convert incoming text into a single Unicode string on a byte-by-byte basis, and conversions that don't work cleanly will produce garbage characters that can be ignored. For example, if the incoming chat text is UTF16-LE, the UTF-16BE conversion will turn English text into glyphs for various other languages like Chinese. The rule of thumb when setting up filters is to ignore this other stuff and build filters around the text that comes in cleanly.
+> Unless told to use a specific Unicode format, K-Wall attempts to capture workable text regardless of encoding and codepage settings, and doesn't need BOMs to do so. It does this by trying to convert incoming text into a single Unicode string on a byte-by-byte basis, and conversions that don't work cleanly will produce garbage characters that can be ignored. For example, if the incoming chat text is UTF16-LE, the UTF-16BE conversion will turn English text into glyphs for various other languages like Chinese. The rule of thumb when setting up filters is to ignore this other stuff and build filters around the text that comes in cleanly.  
+>  
 > If your configuration file instructs K-Wall to use an incorrect Unicode format (e.g., UTF-16BE when the game sends UTF-16LE), you'll also get a bunch of garbage and your filters won't work properly.
 
 I want to tweak my filter settings but the text scrolls by so fast it's tough to keep up with. Can I slow the scroll rate down?
@@ -79,7 +84,8 @@ Why hasn't my push been merged?
 ### Supporting The K-Wall Project
 
 I want to help but I'm not a programmer. How can I help?
-> The big thing any small open-source project will always need is financial support. Development takes time, and if the developers also have jobs that's time they have to spend on earning instead of working on the project. If you can contribute a donation of funds, that would be wonderful -  we're preparing donation avenues via PayPal, Amazon Payments, and Patreon.
+> The big thing any small open-source project will always need is financial support. Development takes time, and if the developers also have jobs that's time they have to spend on earning instead of working on the project. If you can contribute a donation of funds, that would be wonderful -  we're preparing donation avenues via PayPal, Amazon Payments, and Patreon.  
+>  
 > If you can't contribute financially, or don't feel comfortable doing so, help spread the word about K-Wall. Just knowing something like K-Wall exists would be helpful for players of scores of games that are afflicted with pervasive RMT spam.
 
 ...
