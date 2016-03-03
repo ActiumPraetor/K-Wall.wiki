@@ -1,5 +1,4 @@
 # FAQ
-# FAQ
 
 ### K-Wall and Supported Games
 
@@ -11,7 +10,7 @@ I downloaded and launched K-Wall, and the amount of RMT spam dropped like a rock
 > 100% detection with 0% false positives is for all intents and purposes impossible, but K-Wall can be configured to be extremely effective - some spam might get through but one every now and then beats continuous scrolling chat any day.
 
 Isn't using a third-party tool like K-Wall a violation of a game's terms of service or acceptable-use policy?
-> K-Wall is a network security tool, specifically a purpose-specific application firewall, and does not connect to any game in any way, nor does K-Wall modify game data packets. As such, K-Wall is **not** a "third-party tool" in any meaningful sense as relates to games, and a game's ToS/AUP has no bearing on its use. That said, some game companies will likely insist that K-Wall is unacceptable (usually because of being embarassed that someone else has a workable solution to a problem they can't or won't solve), and to them, we say "either get your act together and block RMT spam yourselves, or start telling users they also cannot run firewalls."
+> K-Wall is a network security tool, specifically a purpose-specific application firewall, and does not connect to any game in any way, nor does K-Wall modify game data packets. As such, K-Wall is **not** a "third-party tool" in any meaningful sense as relates to games, and a game's ToS/AUP has no bearing on its use. That said, some game companies will likely insist that K-Wall is unacceptable (usually because of being embarrassed that someone else has a semi-workable solution to a problem they can't or won't solve), and to them, we say "either get your act together and block RMT spam yourselves, or start telling users they also cannot run firewalls."
 
 Does K-Wall support paid games or just free-to-play?
 > K-Wall doesn't care what the game's licensing or subscription model is, it only cares about whether it can see the game's chat traffic. Basically, K-Wall should be usable with any game that transmits chat text separately from game logic and in uncompressed and unencrypted form. Games that send large packaged bundles of data, with chat traffic included, won't work. Nor will games that encrypt or compress chat traffic.
