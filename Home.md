@@ -1,19 +1,8 @@
 ### K-Wall :: Open-Source Anti-RMT-Spam Firewall
 # Welcome!
 
-Welcome to the K-Wall git wiki. Please choose a path:
+Welcome to the K-Wall git wiki. We have such sights to show you...
 
-K-Wall System Requirements & Operating Principles  
-Downloading & Compiling K-Wall (or, "hard mode")  
-Downloading Precompiled K-Wall Binaries (or, "easy mode")  
-Supported And Not-Supported Games  
-Creating Configuration Files  
-Configuration File Reference  
-Optimizing Regex Filters  
-FAQ  
-License  
-Credits & Thank-Yous  
-Support The K-Wall Project
 
 ### Introduction
 
