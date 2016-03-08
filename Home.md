@@ -8,6 +8,7 @@ Downloading & Compiling K-Wall (or, "hard mode")
 Downloading Precompiled K-Wall Binaries (or, "easy mode")  
 Supported And Not-Supported Games  
 Creating Configuration Files  
+Configuration File Reference  
 Optimizing Regex Filters  
 FAQ  
 License  
