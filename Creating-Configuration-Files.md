@@ -1,12 +1,24 @@
-# Creating Configuration Files
+Have a game you love to play that gets spammed by RMT? Don't have a configuration file for using K-Wall to block said spam? Well now, let's just deal with this, shall we?
 
 K-Wall uses a simplified version of the Windows INI file format for configuration information. [Section] headings are not used. Whitespace between the key and the value is not permitted, so "key=value" is good but "key = value" is not. Config files should be saved with standard Windows CRLF end-of-line conventions, and the config file loader/parser is widestring/Unicode aware.
 
-NOTE: This file must be saved as UTF-16LE in order to load properly into K*Wall. If using Notepad, change the "Encoding" setting to "Unicode" (but NOT to "Unicode big endian"). Or, use a text editor that can be configured appropriately.
-
 To use a configuration file, pass its filename as a command-line parameter to K-Wall. If you do not provide a path, K-Wall will assume the file is in the same directory as K-Wall's executable.
 
-. . .
+&nbsp;
+
+**Tools You'll Need**
+
+In order to successfully roll a custom config file, you'll need a few things:
+
+* A decent text editor that supports Unicode UTF16-LE encoding format. Surprisingly enough, Windows' Notepad can do this - in the save-file dialog, change the encoding setting to Unicode. Other popular options that can do the deed include [Notepad++](https://notepad-plus-plus.org/) and ConTEXT (whose website is strangely down, as of this writing).
+* A connection monitor that can show both IP addresses and the process using them. You can use Windows' network status tool for this (e.g., type "netstat -b" at an elevated command prompt), but a better choice is [TCPview](https://technet.microsoft.com/en-us/sysinternals/bb897437) because it updates continuously, shows more details, and is easier to read.
+* A packet sniffer with filtration capability. Naturally, [Wireshark](https://www.wireshark.org/) springs to mind - it's more than adequate for this task and it's a free download.
+* A duplicate copy of BlankTemplate.kcf to edit. If you edited your copy, grab another one out of the Github repo.
+* A little time and patience.
+
+&nbsp;
+
+**The Blank Template**
 
 Consider the blank template that comes with the K-Wall source:
 
@@ -302,9 +314,9 @@ Consider the blank template that comes with the K-Wall source:
 
 K-Wall does attempt to sanity-check the config file to an extent during load, but expect to have to stop and restart K-Wall a lot while tweaking regex filters.
 
-. . .
+&nbsp;
 
-IMPORTANT NOTE ABOUT K-WALL AND REGEX FILTERS
+**IMPORTANT NOTE ABOUT K-WALL AND REGEX FILTERS**
 
 K-Wall performs some preprocessing on incoming packets before performing regex checks. This preprocessing can adversely effect regex functionality if not accounted for.
 
@@ -313,3 +325,45 @@ First, the incoming packet is normalized using Normalization Form KC (NFKC), so 
 Additionally, configuration files can provide character values for the strip_punctuation and strip_whitespace keys and trigger the removal of specific punctuation and/or whitespace characters, so again, regex filters will need to accommodate. Generally speaking, it's a good idea to NOT strip out currency symbols and the equals sign via strip_punctuation (and the default template configuration file won't do so), and then use a regex filter to check for these, as regular chat usually doesn't include an equals sign and a dollar sign but RMT spam often does.
 
 Finally, K*Wall includes powerful deobfuscation tools, including a configurable multiple-character converter (for doing things like converting "()" to "o") and a powerful Unicode deobfuscator for removing confusables (for doing things like converting "" to "m"). Both of these run before regex checking, and can be used to pre-screen certain types of anti-filter obfuscation on the part of RMT spammers.
+
+&nbsp;
+
+**The Process**
+
+Basically, what you're going to be doing is twofold.
+
+First, you'll need to discover the IP address(es) and port(s) the game uses for chat traffic.
+
+Second, and this is pretty important, you'll need to determine if the game sends chat text to the client in any encoding that isn't encrypted or compressed - if the chat text is human-readable in the packet dump the sniffer displays, K-Wall can work with it. (NOTE: compressed-packet decompression is on the list of things we'd like to add. So this paragraph may change somewhat.) Some games don't transmit chat in plain format - the chat traffic is either compressed or encrypted by the server, or the chat is included with regular game command and control traffic in some form of data bundle - and K-Wall cannot work with those games because of this. (Rift is a good example - the server sends data in bursts that include chat text, nearby characters' movements, and so on.)
+
+Determining the IP(s) the game is using is pretty easy thanks to TCPview, which shows every open connection, what the endpoints are (both remotely and on your end), and what process is using it. All you'll need to do with TCPview is launch it and find the game client in the list.
+
+Essentially, you'll want to launch and log into the game, fire up TCPview, and see which IPs to which the game is connected. Then, fire up your packet sniffer and filter by each IP, one at a time, while looking to see if any packets' contents match what shows up on chat. Some games will use one IP for chat and one for game data like player movements, others will use multiple IPs for different types of chat (Blade and Soul does this, for example), and others will use a single IP for everything. At any rate, note the IP(s) and port(s) that carry chat traffic and what protocol they use (which will likely be tcp) - those will be your IP/port/protocol combination(s) for the configuration file.
+
+When you edit the copy of the template configuration file, leave the "encoding" setting on "unknown" so K-Wall will try all permutations.
+
+&nbsp;
+
+**Getting K-Wall To Watch Chat**
+
+Once you have however many IP/port/protocol combinations you need written to the config file, and once you've saved the changes you made, you should be able to fire up K-Wall using that configuration file, and if all goes well, chat traffic should start showing on K-Wall's display as well as in-game.
+
+If, within each packet dump, you see glimpses of readable chat text in a sea of dots, backtrack to the nearest instance of "utf" followed by an indicator of the UTF encoding type, e.g., "utf16le" for UTF-16LE. You'll want to edit the configuration file and change the "encoding" setting accordingly.
+
+&nbsp;
+
+**Now That K-Wall Is Watching...**
+
+If you have reached this point, and K-Wall is actively watching chat that you can see in its display, it's time to adjust filters. This has to be done on a game-by-game basis. 
+
+Crafting workable regex filters is an art form unto itself, so we'll leave that as an exercise for its own discussion thread.
+
+That having been said, the template does include a handful of basic regex filters that might work out-of-the-box, although one in particular, the second one in the template - "(g.?[o0].?[l1].?d)" - will probably need to be changed to suit the game's currency. For example, since the Final Fantasy series uses "gil," changing to "(g.?[i1].?[l1])" might be more suitable. Just bear in mind that K-Wall attempts to convert all incoming text to lowercase, and attempts to strip out whitespace and punctuation, before filtering.
+
+K-Wall's Unicode confusables conversion should take care of much of the obfuscation RMT spammers use, but don't be surprised if you have to add a new character's hexadecimal value to the configuration file's list of "utf_from"/"utf_to" entries for a given lookalike letter.
+
+&nbsp;
+
+**Or, You Know, Ask Someone Else Very Nicely...**
+
+If this seems like more than you want to deal with, post a polite request in the subreddit. Someone may well decide to see what they can whip up to shut down the RMT spamfest in that particular game. If someone does come to the rescue, be sure to reward them for their efforts! 
