@@ -14,4 +14,6 @@ This list is by no means exhaustive, and will grow over time.
 
 ### Games Known To NOT Work
 
-"Rift," by Trion Worlds (chat comes packed with other game data)
+"Cabal 2" by ESTsoft (chat is encrypted or compressed)    
+"Final Fantasy XI" by Square Enix (chat is encrypted or compressed)  
+"Rift" by Trion Worlds (chat comes packed with other game data)  
