@@ -21,7 +21,7 @@ Can't K-Wall be used to cheat?
 There's already a tool that does what K-Wall does, so why should I use K-Wall?
 > K-Wall is open-source, so you can inspect its program code. It's also game-agnostic and should be usable for tons of different games instead of only being usable with one or a few. Also, game updates shouldn't affect K-Wall in the slightest unless the update does something extraordinary to how the game handles chat.
 
-...
+&nbsp;
 
 ### Downloading & Using K-Wall
 
@@ -50,7 +50,7 @@ There's no configuration file for _insert_game_name_here_!
 >  
 > Or, if all this is a bit outside your comfort zone or area of expertise, submit a request for it on Github.
 
-...
+&nbsp;
 
 ### Creating Regex Filters and Custom Deobfuscation Settings
 
@@ -68,7 +68,7 @@ I want to trap Unicode characters outside the usual Latin range, but K-Wall thro
 My favorite game has a big problem with spammers using oddball characters that look like normal characters but have things like accent marks, etc. How can I write a filter to handle these?
 > This actually has a name: "confusables." A "confusable" is a character that looks like another character, such as a zero and an uppercase Latin "O." K-Wall has a confusables replacement system built-in, so you'll need to create utf_from/utf_to entries in your configuration file and convert the lookalikes into ordinary regex-catchable characters.
 
-...
+&nbsp;
 
 ### K-Wall Development
 
@@ -78,7 +78,7 @@ I'd like to help with K-Wall.
 Why hasn't my push been merged?
 > K-Wall's codebase is scrutinized to ensure nothing bad is slipped in. This takes time. Also, some proposed changes may not be in line with planned development or may take things in a direction that could make planned development tougher, in which case you might receive a request to modify your changes accordingly.
 
-...
+&nbsp;
 
 ### Supporting The K-Wall Project
 
@@ -87,7 +87,7 @@ I want to help but I'm not a programmer. How can I help?
 >  
 > If you can't contribute financially, or don't feel comfortable doing so, help spread the word about K-Wall. Just knowing something like K-Wall exists would be helpful for players of scores of games that are afflicted with pervasive RMT spam.
 
-...
+&nbsp;
 
 ### Licensing and Legal
 
