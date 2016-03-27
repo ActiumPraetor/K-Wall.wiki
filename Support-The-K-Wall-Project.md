@@ -6,4 +6,8 @@ Donations or no, the core K-Wall application will always be a free-download, ope
 
 If you'd rather donate your time and talents, feel free to do a pull request and help develop and expand K-Wall!
 
-Donation links and Patreon site are COMING SOON!
+
+Become a Patron of K-Wall at Patreon.com :: https://www.patreon.com/ActiumPraetor
+
+
+Donation links are COMING SOON!
